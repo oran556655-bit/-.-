@@ -13,7 +13,7 @@
 
 ```bash
 git clone https://github.com/oran556655-bit/-.-
-cd -.--
+cd -.-
 npm install
 npx playwright install chromium
 ```

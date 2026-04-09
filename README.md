@@ -51,7 +51,7 @@ Career-Ops turns any AI coding CLI into a full job search command center. Instea
 ```bash
 # 1. Clone and install
 git clone https://github.com/oran556655-bit/-.-
-cd -.--
+cd -.-
 npm install
 npx playwright install chromium   # Required for PDF generation
 
