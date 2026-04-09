@@ -1,0 +1,100 @@
+# career-ops Portal Scanner Configuration
+# Copy this file to portals.yml in the project root and customize.
+
+# Search queries for broad portal coverage (Greenhouse, Ashby, Lever, Wellfound)
+# These use site: filters and JD keywords to discover new opportunities.
+search_queries:
+
+  - name: "Greenhouse — AI PM"
+    query: 'site:job-boards.greenhouse.io ("AI product manager" OR "Head of AI" OR "VP of AI") -junior -intern'
+    enabled: true
+
+  - name: "Ashby — AI PM"
+    query: 'site:jobs.ashbyhq.com ("AI product manager" OR "Head of AI" OR "VP of AI") -junior -intern'
+    enabled: true
+
+  - name: "Lever — AI PM"
+    query: 'site:jobs.lever.co ("AI product manager" OR "Head of AI" OR "VP of AI") -junior -intern'
+    enabled: true
+
+  - name: "Wellfound — AI/ML"
+    query: 'site:wellfound.com ("AI engineer" OR "ML engineer" OR "LLM engineer") senior -junior'
+    enabled: true
+
+  - name: "Greenhouse — AI Engineer"
+    query: 'site:job-boards.greenhouse.io ("AI engineer" OR "LLM engineer" OR "GenAI") senior -junior'
+    enabled: true
+
+# Specific companies to track with direct careers page navigation
+# career-ops uses Playwright to navigate these URLs directly (more reliable than search)
+tracked_companies:
+
+  - name: "Anthropic"
+    careers_url: "https://job-boards.greenhouse.io/anthropic"
+    enabled: true
+
+  - name: "OpenAI"
+    careers_url: "https://openai.com/careers"
+    enabled: true
+
+  - name: "Cohere"
+    careers_url: "https://jobs.lever.co/cohere"
+    enabled: true
+
+  - name: "Mistral AI"
+    careers_url: "https://jobs.lever.co/mistral"
+    enabled: true
+
+  - name: "Hugging Face"
+    careers_url: "https://apply.workable.com/hugging-face"
+    enabled: true
+
+  - name: "Scale AI"
+    careers_url: "https://scale.com/careers"
+    enabled: true
+
+  - name: "Runway"
+    careers_url: "https://jobs.ashbyhq.com/runwayml"
+    enabled: true
+
+  - name: "Perplexity"
+    careers_url: "https://jobs.ashbyhq.com/perplexity-ai"
+    enabled: true
+
+  - name: "Weaviate"
+    careers_url: "https://job-boards.greenhouse.io/weaviate"
+    enabled: true
+
+  - name: "LangChain"
+    careers_url: "https://jobs.ashbyhq.com/langchain"
+    enabled: true
+
+# Title filter — applied to all results
+title_filter:
+  # At least one of these must appear in the job title
+  positive:
+    - "AI"
+    - "ML"
+    - "Machine Learning"
+    - "LLM"
+    - "GenAI"
+    - "Product Manager"
+    - "Solutions Architect"
+    - "Applied AI"
+
+  # None of these should appear in the title
+  negative:
+    - "Junior"
+    - "Intern"
+    - "Student"
+    - "Trainee"
+    - "Associate"
+
+  # These keywords increase priority (not required)
+  seniority_boost:
+    - "Senior"
+    - "Staff"
+    - "Principal"
+    - "Head"
+    - "VP"
+    - "Lead"

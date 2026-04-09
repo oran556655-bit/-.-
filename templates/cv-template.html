@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{NAME}} — CV</title>
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./fonts/SpaceGrotesk-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('./fonts/DMSans-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cyan: hsl(187, 74%, 32%);
+      --purple: hsl(270, 70%, 45%);
+      --text: hsl(220, 15%, 15%);
+      --muted: hsl(220, 10%, 45%);
+      --bg: #ffffff;
+      --page-width: {{PAGE_WIDTH}};
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      width: var(--page-width);
+      max-width: var(--page-width);
+    }
+
+    .page {
+      padding: 0.6in;
+    }
+
+    /* Header */
+    .header { margin-bottom: 1.2rem; }
+    .name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .header-rule {
+      height: 2px;
+      background: linear-gradient(to right, var(--cyan), var(--purple));
+      margin: 0.35rem 0;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .contact-row a { color: var(--muted); text-decoration: none; }
+    .contact-row a:hover { color: var(--cyan); }
+
+    /* Sections */
+    .section { margin-bottom: 1.2rem; }
+    .section-header {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border-bottom: 1px solid hsl(187, 74%, 85%);
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Summary */
+    .summary-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Competencies */
+    .competencies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .competency-tag {
+      background: hsl(187, 50%, 94%);
+      color: var(--cyan);
+      border-radius: 3px;
+      padding: 0.15rem 0.5rem;
+      font-size: 9.5px;
+      font-weight: 500;
+    }
+
+    /* Experience */
+    .job { margin-bottom: 0.9rem; }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.15rem;
+    }
+    .company {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+    .date-range {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .role-title {
+      font-weight: 600;
+      font-size: 11px;
+      margin-bottom: 0.25rem;
+    }
+    .bullets { padding-left: 1.1rem; }
+    .bullets li {
+      margin-bottom: 0.15rem;
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    /* Projects */
+    .project { margin-bottom: 0.75rem; }
+    .project-name {
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--purple);
+    }
+    .project-url {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-left: 0.4rem;
+    }
+    .project-url a { color: var(--muted); }
+
+    /* Education */
+    .edu-item { margin-bottom: 0.5rem; }
+    .edu-school { font-weight: 600; }
+    .edu-degree { color: var(--muted); font-size: 10.5px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.3rem 1rem;
+    }
+    .skill-row { font-size: 10.5px; }
+    .skill-label { font-weight: 600; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="name">{{NAME}}</div>
+    <div class="header-rule"></div>
+    <div class="contact-row">
+      <span>{{LOCATION}}</span>
+      <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+      <a href="https://{{LINKEDIN_URL}}">{{LINKEDIN_DISPLAY}}</a>
+      <a href="{{PORTFOLIO_URL}}">{{PORTFOLIO_DISPLAY}}</a>
+    </div>
+  </div>
+
+  <!-- Professional Summary -->
+  <div class="section">
+    <div class="section-header">{{SECTION_SUMMARY}}</div>
+    <div class="summary-text">{{SUMMARY_TEXT}}</div>
+  </div>
+
+  <!-- Core Competencies -->
+  <div class="section">
+    <div class="section-header">{{SECTION_COMPETENCIES}}</div>
+    <div class="competencies">{{COMPETENCIES}}</div>
+  </div>
+
+  <!-- Work Experience -->
+  <div class="section">
+    <div class="section-header">{{SECTION_EXPERIENCE}}</div>
+    {{EXPERIENCE}}
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="section-header">{{SECTION_PROJECTS}}</div>
+    {{PROJECTS}}
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="section-header">{{SECTION_EDUCATION}}</div>
+    {{EDUCATION}}
+  </div>
+
+  <!-- Certifications -->
+  <div class="section">
+    <div class="section-header">{{SECTION_CERTIFICATIONS}}</div>
+    {{CERTIFICATIONS}}
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="section-header">{{SECTION_SKILLS}}</div>
+    {{SKILLS}}
+  </div>
+
+</div>
+</body>
+</html>
